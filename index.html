@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCREAM Guild Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><b>SCREAM</b><small>GUILD MANAGER</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+      <button class="nav" data-page="members">👥 สมาชิกกิล</button>
+      <button class="nav" data-page="party">⚔️ จัดตี้</button>
+      <button class="nav" data-page="war">🏆 Guild War</button>
+      <button class="nav" data-page="leave">🌴 ระบบลา</button>
+      <button class="nav" data-page="random">🎲 สุ่มสมาชิก</button>
+      <button class="nav" data-page="tools">🪶 เครื่องมือ</button>
+      <button class="nav" data-page="auction">💰 Auction</button>
+    </nav>
+    <div class="side-foot">V1.0 • Local Save</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><button id="menuBtn" class="icon-btn">☰</button><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">ภาพรวมกิลวันนี้</p></div></div>
+      <button class="danger" id="resetBtn">รีเซ็ตข้อมูล</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="hero"><div><span class="eyebrow">SCREAM GUILD</span><h2>พร้อมวอหรือยัง?</h2><p>จัดสมาชิก จัดตี้ เช็กชื่อ และจัดการข้อมูลกิลในที่เดียว</p></div><button class="primary" onclick="showPage('party')">⚔️ ไปจัดตี้</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>📋 สมาชิกล่าสุด</h3><button class="link" onclick="showPage('members')">ดูทั้งหมด</button></div><div id="dashMembers"></div></div>
+        <div class="card"><div class="card-head"><h3>🏆 Guild War</h3><span class="badge">LIVE READY</span></div><div class="war-mini"><strong id="warCount">0</strong><span>คนเช็กชื่อแล้ว</span></div><button class="primary full" onclick="showPage('war')">จัดการวอ</button></div>
+      </div>
+    </section>
+
+    <section id="members" class="page">
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="memberSearch" placeholder="ค้นหาชื่อ / Job"></div><button class="primary" id="addMemberBtn">＋ เพิ่มสมาชิก</button></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>ชื่อ</th><th>Job</th><th>Lv.</th><th>สถานะ</th><th></th></tr></thead><tbody id="memberTable"></tbody></table></div></div>
+    </section>
+
+    <section id="party" class="page">
+      <div class="toolbar"><div><h2 class="section-title">Party Builder</h2><p class="muted">ลากสมาชิกลงช่อง หรือกดสุ่มจัดตี้</p></div><div><button class="secondary" id="clearParty">ล้างตี้</button> <button class="primary" id="autoParty">⚡ สุ่มจัดตี้</button></div></div>
+      <div class="party-layout"><div class="card roster-card"><div class="card-head"><h3>สมาชิกที่ยังไม่ได้ลงตี้</h3><span id="poolCount" class="badge"></span></div><div id="partyPool" class="member-pool"></div></div><div id="partyBoard" class="party-board"></div></div>
+    </section>
+
+    <section id="war" class="page">
+      <div class="toolbar"><div><h2 class="section-title">Guild War Check-in</h2><p class="muted">กดสถานะสมาชิกก่อนเริ่มวอ</p></div><button class="primary" id="checkAll">✓ ทุกคนมา</button></div>
+      <div class="card"><div id="warList"></div></div>
+    </section>
+
+    <section id="leave" class="page">
+      <div class="toolbar"><div><h2 class="section-title">ระบบลา</h2><p class="muted">บันทึกคนที่ไม่สะดวกเข้ากิจกรรม</p></div><button class="primary" id="addLeaveBtn">＋ เพิ่มรายการลา</button></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>สมาชิก</th><th>วันที่</th><th>เหตุผล</th><th></th></tr></thead><tbody id="leaveTable"></tbody></table></div></div>
+    </section>
+
+    <section id="random" class="page">
+      <div class="center-card card"><div class="dice">🎲</div><h2>สุ่มสมาชิก</h2><p class="muted">สุ่มจากสมาชิกทั้งหมดที่มีในระบบ</p><button class="primary big" id="randomBtn">สุ่มเลย!</button><div id="randomResult" class="random-result">?</div></div>
+    </section>
+
+    <section id="tools" class="page">
+      <div class="tool-grid">
+        <div class="card tool"><h3>🪶 คำนวณขนนก</h3><p class="muted">คำนวณจำนวนที่ต้องใช้ตามจำนวนครั้ง</p><label>จำนวนครั้ง<input id="featherTimes" type="number" min="0" value="10"></label><label>ขนต่อครั้ง<input id="featherPer" type="number" min="0" value="1"></label><div class="calc" id="featherResult">10 ขน</div></div>
+        <div class="card tool"><h3>📊 สรุปกำลังคน</h3><div id="jobSummary"></div></div>
+      </div>
+    </section>
+
+    <section id="auction" class="page">
+      <div class="toolbar"><div><h2 class="section-title">Auction</h2><p class="muted">บันทึกไอเทมและผู้ชนะการประมูล</p></div><button class="primary" id="addAuctionBtn">＋ เพิ่มรายการ</button></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>ไอเทม</th><th>ผู้ชนะ</th><th>ราคา</th><th></th></tr></thead><tbody id="auctionTable"></tbody></table></div></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><h3 id="modalTitle"></h3><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
